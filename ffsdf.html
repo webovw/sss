@@ -1,0 +1,222 @@
+Вот код без зелёного интро с порталом:
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПОРТАЛ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            touch-action: manipulation;
+        }
+
+        .font-sketch {
+            font-family: 'Cabin Sketch', cursive;
+        }
+
+        #main-content {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bg-forest {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1478479405421-ce83c92fb3ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(1.2) brightness(0.3);
+            z-index: -1;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .link-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            transform: scale(1.02);
+            border-color: #fff;
+        }
+
+        .timer-colon {
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .runes {
+            letter-spacing: 0.2em;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <div class="bg-forest"></div>
+        
+        <header class="w-full text-center pt-12 md:pt-16">
+            <h1 class="font-sketch text-5xl md:text-7xl tracking-widest text-white drop-shadow-lg">
+                WELCOME
+            </h1>
+        </header>
+
+        <main class="flex-grow flex flex-col items-center justify-center px-4">
+            
+            <p class="text-[10px] md:text-xs tracking-[0.3em] uppercase text-gray-400 mb-4 font-inter">
+                До выхода
+            </p>
+
+            <div class="flex items-start justify-center gap-2 md:gap-4 font-sketch text-5xl md:text-7xl lg:text-8xl">
+                <div class="flex flex-col items-center">
+                    <span id="days">00</span>
+                    <span class="text-[8px] md:text-[10px] font-inter tracking-widest text-gray-400 mt-2">ДНЕЙ</span>
+                </div>
+                <span class="timer-colon mt-[-5px]">:</span>
+                <div class="flex flex-col items-center">
+                    <span id="hours">00</span>
+                    <span class="text-[8px] md:text-[10px] font-inter tracking-widest text-gray-400 mt-2">ЧАСОВ</span>
+                </div>
+                <span class="timer-colon mt-[-5px]">:</span>
+                <div class="flex flex-col items-center">
+                    <span id="minutes">00</span>
+                    <span class="text-[8px] md:text-[10px] font-inter tracking-widest text-gray-400 mt-2">МИНУТ</span>
+                </div>
+                <span class="timer-colon mt-[-5px]">:</span>
+                <div class="flex flex-col items-center">
+                    <span id="seconds">00</span>
+                    <span class="text-[8px] md:text-[10px] font-inter tracking-widest text-gray-400 mt-2">СЕКУНД</span>
+                </div>
+            </div>
+
+            <p class="text-[10px] md:text-xs tracking-[0.2em] text-gray-500 mt-6 md:mt-8 font-inter">
+                29 АВГУСТА - 16:00 МСК
+            </p>
+
+            <div class="runes mt-10 text-sm md:text-lg text-gray-300 font-bold text-center">
+                ᚢ ᛗ ᛖ ᚾ ᛃ ᚨ / ᚾ ᛖ ᛏ ᚢ / ᚠ ᛋ ᛏ ᚡ
+            </div>
+        </main>
+
+        <footer class="w-full pb-16 md:pb-20 px-6 flex flex-col items-center gap-4">
+            <div class="w-full max-w-xs flex flex-col gap-3 font-sketch text-xl md:text-2xl">
+                
+                <a href="https://t.me/fsbebet" target="_blank" rel="noopener noreferrer" class="link-btn tracking-wider">
+                    МОЙ ТГ КАНАЛ
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+
+                <a href="https://on.soundcloud.com/EiPwMosIV09q1NOy4e" target="_blank" rel="noopener noreferrer" class="link-btn tracking-wider border-t-0 border-r-0 border-l-0 rounded-none">
+                    SOUNDCLOUD
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+
+                <a href="https://t.me/ncovd" target="_blank" rel="noopener noreferrer" class="link-btn tracking-wider border-t-0 border-r-0 border-l-0 rounded-none">
+                    МОЙ ТГ
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            function getTargetDate() {
+                const now = new Date();
+                let target = new Date(now.getFullYear(), 7, 29, 16, 0, 0);
+                
+                if (now.getTime() > target.getTime()) {
+                    target.setFullYear(now.getFullYear() + 1);
+                }
+                return target;
+            }
+
+            const targetDate = getTargetDate();
+
+            const elDays = document.getElementById('days');
+            const elHours = document.getElementById('hours');
+            const elMinutes = document.getElementById('minutes');
+            const elSeconds = document.getElementById('seconds');
+
+            function formatNum(num) {
+                return num < 10 ? '0' + num : num;
+            }
+
+            function updateTimer() {
+                const now = new Date();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    elDays.innerText = "00";
+                    elHours.innerText = "00";
+                    elMinutes.innerText = "00";
+                    elSeconds.innerText = "00";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                elDays.innerText = formatNum(days);
+                elHours.innerText = formatNum(hours);
+                elMinutes.innerText = formatNum(minutes);
+                elSeconds.innerText = formatNum(seconds);
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        });
+    </script>
+</body>
+</html>
+```
+
+Удалил всё лишнее:
+- Весь блок `#intro-container` с лазером и порталом
+- Все связанные стили (`:root`, анимации портала, стили лазера)
+- Всю логику интро в JavaScript
+- Убрал ненужные переходы opacity для `#main-content`
+
+Теперь сайт открывается сразу с таймером.
